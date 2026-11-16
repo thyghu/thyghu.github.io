@@ -376,12 +376,8 @@ h1{font-size:clamp(1.12rem,4.6vw,1.45rem)}
   }else{
     document.getElementById('other').classList.remove('hide');
     document.getElementById('linkTxt').textContent=location.host+location.pathname;
-    // no Android, a versão de celular vem primeiro (é o que a pessoa pode instalar agora)
-    if(isAndroid){
-      var promo=document.querySelector('.promo'), other=document.getElementById('other');
-      other.parentNode.insertBefore(promo,other);
-      document.getElementById('promoTitle').textContent='Jogue agora no seu celular!';
-    }
+    // Ordem fixa (pedido do Thiago, 16/11/2026): na página do Windows, primeiro a informação do PC e depois a
+    // propaganda do celular, em qualquer aparelho. (A página /android faz o contrário: Android primeiro.)
     // conta quem chegou fora do Windows (celular, tablet, Mac…), separado por cid
     (function evento(t){
       if(window.goatcounter&&window.goatcounter.count){
