@@ -26,7 +26,7 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="sky" aria-hidden="true">
   <div class="stars" id="stars"></div>
-  <div class="sun"></div>
+  <div class="sol-box"><div class="sun"></div></div>
   <div class="grid"></div>
 </div>
 
@@ -35,10 +35,9 @@
     <a class="brand" href="./"><img src="img/logo_thmaestro.webp" alt="" width="40" height="40">TH Maestro Apps</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
     <ul class="menu" id="menu">
-      <li><a href="#topo">O jogo</a></li>
-      <li><a href="#versoes">Versões</a></li>
+      <li><a href="#topo">Início</a></li>
+      <li><a href="#jogo">O jogo</a></li>
       <li><a href="#video">Vídeo</a></li>
-      <li><a href="termos/">Termos</a></li>
       <li class="cta"><a href="#versoes">Baixar</a></li>
     </ul>
   </div>
@@ -90,6 +89,21 @@
     </div>
   </section>
 
+  <!-- ===== Vídeo ===== -->
+  <section id="video">
+    <div class="wrap">
+      <h2 class="sec-title">Assista</h2>
+      <p class="sec-lead reveal">Conheça o Show do Galardão em ação.</p>
+      <div class="panel video reveal zoom">
+        <button type="button" id="videoBtn" data-id="nG0oUyiCdD8" aria-label="Assistir ao vídeo do Show do Galardão">
+          <img src="img/video_capa.webp" alt="" width="960" height="540" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#14123a" d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <p class="video-note">O vídeo é carregado do YouTube só quando você clicar.</p>
+    </div>
+  </section>
+
   <!-- ===== Versões ===== -->
   <section id="versoes">
     <div class="wrap">
@@ -128,35 +142,6 @@
             <a class="badge" href="android/?cid=site" aria-label="Baixar no Google Play"><img src="img/selo_google_play_ptbr.webp" alt="Disponível no Google Play" class="selo-gp" width="323" height="125"></a>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Vídeo ===== -->
-  <section id="video">
-    <div class="wrap">
-      <h2 class="sec-title">Assista</h2>
-      <p class="sec-lead reveal">Conheça o Show do Galardão em ação.</p>
-      <div class="panel video reveal zoom">
-        <button type="button" id="videoBtn" data-id="nG0oUyiCdD8" aria-label="Assistir ao vídeo do Show do Galardão">
-          <img src="img/video_capa.webp" alt="" width="960" height="540" loading="lazy">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#14123a" d="M8 5v14l11-7z"/></svg></span>
-        </button>
-      </div>
-      <p class="video-note">O vídeo é carregado do YouTube só quando você clicar.</p>
-    </div>
-  </section>
-
-  <!-- ===== Chamada final ===== -->
-  <section>
-    <div class="wrap">
-      <div class="panel final reveal zoom">
-        <h2>Baixe já e divirta-se!</h2>
-        <p>Escolha onde você quer jogar.</p>
-        <div class="ctas">
-          <a class="btn" href="windows/?cid=site">Para Windows</a>
-          <a class="btn alt" href="android/?cid=site">Para Android</a>
-        </div>
       </div>
     </div>
   </section>
