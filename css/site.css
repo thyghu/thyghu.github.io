@@ -138,10 +138,13 @@ h1,h2,h3{line-height:1.25}
    Microsoft (SVG 161x44): a parte visível tem 42 de 44 px de altura.
    Google Play (WebP 323x125): a parte visível vai da linha 14 à 110 (97 px); a folga transparente
    de 14 px em cima e embaixo é anulada com margem negativa. As proporções das lojas são diferentes
-   (3,8 x 3,3), então a largura não fica igual sem distorcer o selo. */
-.version{--selo-h:60px}
+   (3,8 x 3,3), então a largura não fica igual sem distorcer o selo.
+   Ajuste óptico: o selo branco da Microsoft, sem contorno, sobre o fundo escuro parece maior que o
+   preto do Google; por isso ele fica 10% menor (--selo-ms-h) e centralizado na mesma faixa de altura. */
+.version{--selo-h:60px; --selo-ms-h:calc(var(--selo-h) * .9)}
+.version .actions{min-height:var(--selo-h); justify-content:center}
 .version .badge img{display:block; width:auto; max-width:none}
-.version .badge img.selo-ms{height:calc(var(--selo-h) * 44 / 42); margin:calc(var(--selo-h) * -1 / 42) 0}
+.version .badge img.selo-ms{height:calc(var(--selo-ms-h) * 44 / 42); margin:calc(var(--selo-ms-h) * -1 / 42) 0}
 .version .badge img.selo-gp{height:calc(var(--selo-h) * 125 / 97); margin:calc(var(--selo-h) * -14 / 97) 0}
 .version .actions .btn{width:100%}
 
