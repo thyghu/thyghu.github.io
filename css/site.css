@@ -134,7 +134,15 @@ h1,h2,h3{line-height:1.25}
 .celular .tela{border-radius:10px; position:relative}
 .celular .tela::before{content:""; position:absolute; top:1.6%; left:50%; width:6%; aspect-ratio:1; border-radius:50%; transform:translateX(-50%); background:#0c0c14; z-index:1}
 .version .actions{margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:10px}
-.version .badge img{width:220px; display:block}
+/* Selos das lojas com a MESMA altura visível (--selo-h), alinhados no fundo dos cartões.
+   Microsoft (SVG 161x44): a parte visível tem 42 de 44 px de altura.
+   Google Play (WebP 323x125): a parte visível vai da linha 14 à 110 (97 px); a folga transparente
+   de 14 px em cima e embaixo é anulada com margem negativa. As proporções das lojas são diferentes
+   (3,8 x 3,3), então a largura não fica igual sem distorcer o selo. */
+.version{--selo-h:60px}
+.version .badge img{display:block; width:auto; max-width:none}
+.version .badge img.selo-ms{height:calc(var(--selo-h) * 44 / 42); margin:calc(var(--selo-h) * -1 / 42) 0}
+.version .badge img.selo-gp{height:calc(var(--selo-h) * 125 / 97); margin:calc(var(--selo-h) * -14 / 97) 0}
 .version .actions .btn{width:100%}
 
 /* ===== Telas que trocam sozinhas dentro dos aparelhos ===== */
