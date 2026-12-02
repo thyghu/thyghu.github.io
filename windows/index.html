@@ -241,6 +241,8 @@ h1{font-size:clamp(1.12rem,4.6vw,1.45rem)}
 }
 .cookies button.sec{background:transparent; color:var(--gold-soft)}
 .cookies button:focus-visible{outline:3px solid #fff; outline-offset:2px}
+/* celular: sem a aurora animada do fundo (camada enorme, pesa na parte gráfica) */
+@media (pointer:coarse){ .sky::before{animation:none} }
 @media (prefers-reduced-motion:reduce){.cadente{display:none}.star,.spark,.sky::before,.grid::after,.sun{animation:none}.bar i{transition:none}}
 </style>
 </head>

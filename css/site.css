@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff; outline-offset:3px;
   background:linear-gradient(180deg,var(--sun-1) 0%,var(--sun-2) 50%,var(--sun-3) 100%);
   -webkit-mask-image:linear-gradient(180deg,#000 0 52%,transparent 52%),repeating-linear-gradient(180deg,#000 0 6%,transparent 6% 9%);
           mask-image:linear-gradient(180deg,#000 0 52%,transparent 52%),repeating-linear-gradient(180deg,#000 0 6%,transparent 6% 9%);
-  opacity:.55}
+  opacity:.55; will-change:transform,opacity}
 .grid{position:absolute; left:-50%; right:-50%; bottom:0; height:22vh;
   background:repeating-linear-gradient(90deg,transparent 0 58px,var(--pink) 58px 60px),
              repeating-linear-gradient(0deg,transparent 0 26px,var(--pink) 26px 28px),var(--deep);
@@ -123,11 +123,14 @@ h1,h2,h3{line-height:1.25}
 .version{padding:24px 22px 22px; display:flex; flex-direction:column}
 .version.android{border-color:var(--pink); background:linear-gradient(180deg,rgba(59,31,110,.92),rgba(26,10,58,.95)); box-shadow:0 0 22px rgba(255,63,180,.2),0 14px 40px rgba(0,0,0,.45)}
 /* chegada na seção de versões (js/site.js): cartões brilham e os selos das lojas pulam duas vezes */
-.version.chegou{animation:chamaCard 1.5s ease 2}
+.version{position:relative}
+/* brilho numa camada própria (::after) que só muda de opacidade: a placa de vídeo faz sozinha, sem redesenhar a sombra */
+.version::after{content:""; position:absolute; inset:-3px; border-radius:inherit; pointer-events:none; opacity:0;
+  box-shadow:0 0 0 4px rgba(245,197,66,.5),0 0 40px rgba(245,197,66,.45)}
+.version.android::after{box-shadow:0 0 0 4px rgba(255,63,180,.55),0 0 44px rgba(255,63,180,.5)}
+.version.chegou::after{animation:chamaBrilho 1.5s ease 2}
+@keyframes chamaBrilho{0%,100%{opacity:0}45%{opacity:1}}
 .version.chegou .badge{animation:chamaSelo 1.5s ease 2}
-@keyframes chamaCard{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,0),0 14px 40px rgba(0,0,0,.45)}45%{box-shadow:0 0 0 4px rgba(245,197,66,.5),0 0 40px rgba(245,197,66,.45),0 14px 40px rgba(0,0,0,.45)}}
-.version.android.chegou{animation-name:chamaCardRosa}
-@keyframes chamaCardRosa{0%,100%{box-shadow:0 0 22px rgba(255,63,180,.2),0 14px 40px rgba(0,0,0,.45)}45%{box-shadow:0 0 0 4px rgba(255,63,180,.55),0 0 44px rgba(255,63,180,.5),0 14px 40px rgba(0,0,0,.45)}}
 @keyframes chamaSelo{0%,100%{transform:none}30%{transform:translateY(-8px) scale(1.08)}55%{transform:translateY(0) scale(1)}70%{transform:translateY(-3px) scale(1.03)}}
 .version .tag{align-self:flex-start; padding:4px 10px; border-radius:999px; font-size:.78rem; font-weight:900; letter-spacing:.6px; text-transform:uppercase; background:var(--gold); color:#14123a}
 .version.android .tag{background:var(--pink); color:#fff}
@@ -290,8 +293,9 @@ footer .legal{font-size:.78rem; color:rgba(255,255,255,.5); margin:8px auto 0; m
   /* o sol nasce e a grade acelera conforme rola */
   .sun{animation:sunRise linear both; animation-timeline:scroll(root)}
   /* sol inteiro (círculo): começa metade escondido atrás do horizonte e termina todo acima dele */
-  @keyframes sunRise{from{transform:translateX(-50%) translateY(55%) scale(.9); opacity:.4}
-                     to{transform:translateX(-50%) translateY(-5vh) scale(1.05); opacity:.85}}
+  /* só sobe e acende (sem mudar de tamanho: mudar a escala obrigava o celular a redesenhar o recorte das listras) */
+  @keyframes sunRise{from{transform:translateX(-50%) translateY(55%); opacity:.4}
+                     to{transform:translateX(-50%) translateY(-5vh); opacity:.85}}
   .stars{animation:starsUp linear both; animation-timeline:scroll(root)}
   @keyframes starsUp{to{transform:translateY(-12vh)}}
 
@@ -378,3 +382,6 @@ html.js.cenas{scroll-snap-type:y mandatory; scroll-padding-top:var(--cab,64px)}
   footer nav a{display:inline-block; padding:10px 4px; background-position:0 calc(100% - 8px)}
   .toc a{display:inline-block; padding:7px 0; background-position:0 calc(100% - 5px)}
 }
+/* celular/tablet (tela de toque): sem a aurora animada do fundo (camada enorme) e sem a inclinação 3D dos aparelhos
+   dos cartões de versões; são os efeitos que mais pesam na parte gráfica do celular */
+@media (pointer:coarse){ .sky::before{animation:none} .version .devices{animation:none} }
