@@ -41,7 +41,8 @@
   --pink:#ff3fb4; --sun-1:#ffe066; --sun-2:#ff9a3c; --sun-3:#ff4f8b;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+/* sem o efeito elástico do celular no começo/fim da página (ele esticava o fundo e puxava o horizonte) */
+html,body{height:100%; overscroll-behavior-y:none}
 body{
   margin:0; color:var(--ink); background:var(--navy-1);
   font:16px/1.5 "Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
