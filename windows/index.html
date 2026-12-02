@@ -50,12 +50,14 @@ body{
 }
 
 /* ===== Cenário ===== */
-/* no celular a barra do navegador some/aparece ao rolar e muda a altura da tela: o fundo usa a altura fixa
-   da tela "grande" (100lvh), então o horizonte, o sol e as estrelas não se mexem */
+/* no celular a barra de endereço (em cima) some/aparece ao rolar e muda a altura da tela: o fundo tem a altura fixa
+   da tela "grande" (100lvh) e fica preso EMBAIXO, que não se mexe; assim o horizonte fica parado e a barra,
+   quando aparece, só cobre um pedaço do céu lá em cima */
 .sky{
-  position:fixed; top:0; left:0; right:0; height:100vh; height:100lvh; z-index:0; overflow:hidden;
+  position:fixed; left:0; right:0; bottom:0; height:100vh; height:100lvh; z-index:0; overflow:hidden;
   background:linear-gradient(180deg,var(--navy-0) 0%,var(--navy-1) 35%,#151e66 58%,var(--purple) 76%,var(--deep) 100%);
 }
+.barra-embaixo .sky{top:0; bottom:auto} /* barra de endereço embaixo: fundo preso no topo (classe posta pelo JS) */
 .stars{position:absolute; inset:0 0 35% 0}
 /* estrelas: todas cintilam, cada uma no seu ritmo (--d vem do JS); de vez em quando passa uma estrela cadente */
 .star{position:absolute; background:#fff; border-radius:50%; box-shadow:0 0 4px 1px rgba(255,255,255,.75),0 0 10px 2px rgba(190,200,255,.35); animation:twinkle var(--d,3s) ease-in-out infinite}
@@ -334,6 +336,11 @@ h1{font-size:clamp(1.12rem,4.6vw,1.45rem)}
 (function(){
   // ano no rodapé
   var ano=document.getElementById('ano'); if(ano) ano.textContent=new Date().getFullYear();
+
+  // barra de endereço embaixo (Samsung Internet e Safari do iPhone, por padrão): o fundo fica preso no topo;
+  // nos outros (Chrome etc., barra em cima) ele fica preso embaixo. Não dá para saber se a pessoa mudou a barra de lugar.
+  var uaB=navigator.userAgent||'';
+  if(/SamsungBrowser/i.test(uaB)||(/iPhone|iPod/i.test(uaB)&&!/CriOS|FxiOS|EdgiOS/i.test(uaB))) document.documentElement.classList.add('barra-embaixo');
 
   // estrelas
   var box=document.getElementById('stars'), n=window.innerWidth<600?45:90;

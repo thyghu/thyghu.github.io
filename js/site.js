@@ -4,6 +4,11 @@
   var leve=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
   if(leve) document.documentElement.classList.add('leve');
 
+  // barra de endereço embaixo (Samsung Internet e Safari do iPhone, por padrão): o fundo fica preso no topo;
+  // nos outros (Chrome etc., barra em cima) ele fica preso embaixo. Não dá para saber se a pessoa mudou a barra de lugar.
+  var uaB=navigator.userAgent||'';
+  if(/SamsungBrowser/i.test(uaB)||(/iPhone|iPod/i.test(uaB)&&!/CriOS|FxiOS|EdgiOS/i.test(uaB))) document.documentElement.classList.add('barra-embaixo');
+
   // estrelas
   var box=document.getElementById('stars');
   if(box){
