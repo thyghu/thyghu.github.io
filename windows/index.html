@@ -49,8 +49,10 @@ body{
 }
 
 /* ===== Cenário ===== */
+/* no celular a barra do navegador some/aparece ao rolar e muda a altura da tela: o fundo usa a altura fixa
+   da tela "grande" (100lvh), então o horizonte, o sol e as estrelas não se mexem */
 .sky{
-  position:fixed; inset:0; z-index:0; overflow:hidden;
+  position:fixed; top:0; left:0; right:0; height:100vh; height:100lvh; z-index:0; overflow:hidden;
   background:linear-gradient(180deg,var(--navy-0) 0%,var(--navy-1) 35%,#151e66 58%,var(--purple) 76%,var(--deep) 100%);
 }
 .stars{position:absolute; inset:0 0 35% 0}
