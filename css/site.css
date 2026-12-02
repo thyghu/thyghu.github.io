@@ -125,11 +125,15 @@ h1,h2,h3{line-height:1.25}
 .monitor::after{content:""; position:absolute; left:50%; bottom:-42px; width:38%; height:9px; transform:translateX(-50%);
   border-radius:8px 8px 3px 3px; background:linear-gradient(180deg,#3a3e4f,#15161d); box-shadow:0 8px 16px rgba(0,0,0,.45)}
 /* tablet deitado + celular na frente */
-.combo{padding:0 0 4% 0}
-.tablet{width:86%; padding:3.2%; border-radius:18px; background:linear-gradient(160deg,#2a2d3a,#111218);
+/* Mesma altura do monitor (H = tela 16:9 + moldura 9/16 px): tablet e celular com altura H.
+   Tablet no topo, como o monitor; celular desce até a base do pé do monitor (H + 42 px).
+   O bloco fica com H + 46 px, igual ao do monitor, para os textos começarem na mesma linha.
+   As larguras em calc() saem da conta da altura H, então valem em qualquer largura de tela. */
+.combo{padding:0 0 46px 0}
+.tablet{width:calc(86.16% + 23.8px); padding:3.2%; border-radius:18px; background:linear-gradient(160deg,#2a2d3a,#111218);
   box-shadow:0 0 0 2px #3a3e4f,0 16px 30px rgba(0,0,0,.5)}
 .tablet .tela{border-radius:6px}
-.celular{position:absolute; right:0; bottom:0; width:31%; padding:2.2% 1.6%; border-radius:18px;
+.celular{position:absolute; right:0; bottom:4px; width:calc(32.37% + 8.4px); padding:2.2% 1.6%; border-radius:18px;
   background:linear-gradient(160deg,#2a2d3a,#0c0c14); box-shadow:0 0 0 2px var(--pink),0 14px 28px rgba(0,0,0,.6)}
 .celular .tela{border-radius:10px; position:relative}
 .celular .tela::before{content:""; position:absolute; top:1.6%; left:50%; width:6%; aspect-ratio:1; border-radius:50%; transform:translateX(-50%); background:#0c0c14; z-index:1}
