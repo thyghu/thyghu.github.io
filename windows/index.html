@@ -246,6 +246,24 @@ h1{font-size:clamp(1.12rem,4.6vw,1.45rem)}
 /* celular: sem a aurora animada do fundo (camada enorme, pesa na parte gráfica) */
 @media (pointer:coarse){ .sky::before{animation:none} }
 @media (prefers-reduced-motion:reduce){.cadente{display:none}.star,.spark,.sky::before,.grid::after,.sun{animation:none}.bar i{transition:none}}
+/* selo "100% gratuito" (mesmo da página inicial, em versão compacta) */
+.selo-free{display:flex; align-items:center; justify-content:center; gap:14px; width:fit-content; max-width:94vw;
+  margin:4px auto 6px; padding:8px 18px 8px 10px; border-radius:999px; border:2px solid var(--gold);
+  background:linear-gradient(180deg,rgba(14,30,91,.94),rgba(7,13,51,.96));
+  box-shadow:0 0 0 4px rgba(245,197,66,.14),0 0 22px rgba(245,197,66,.25),0 8px 22px rgba(0,0,0,.4)}
+.selo-free .carimbo{flex:none; width:58px; height:58px; border-radius:50%; display:grid; place-content:center; text-align:center;
+  color:#14123a; transform:rotate(-10deg);
+  background:radial-gradient(circle at 35% 30%,#fff3b8 0%,var(--gold) 45%,var(--gold-2) 100%);
+  box-shadow:0 0 0 3px var(--navy-1,#0b1446),0 0 0 4px var(--gold),0 4px 10px rgba(0,0,0,.5);
+  outline:1.5px dashed rgba(20,18,58,.45); outline-offset:-6px}
+.selo-free .carimbo b{font-size:1.05rem; font-weight:900; line-height:1}
+.selo-free .carimbo span{font-size:.42rem; font-weight:900; letter-spacing:.8px; margin-top:1px}
+.selo-free ul{margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:4px 14px}
+.selo-free li{display:flex; align-items:center; gap:6px; font-weight:900; font-size:.9rem; color:#fff; white-space:nowrap}
+.selo-free li i{font-style:normal; flex:none; width:18px; height:18px; border-radius:50%; display:grid; place-items:center;
+  font-size:.68rem; background:#3ddc84; color:#06220f}
+@media (max-width:560px){ .selo-free{border-radius:22px; padding:8px 16px 8px 10px} .selo-free ul{flex-direction:column; gap:3px} }
+@media (max-height:560px) and (orientation:landscape){ .selo-free{margin:2px auto} .selo-free .carimbo{width:44px; height:44px} .selo-free .carimbo b{font-size:.85rem} }
 </style>
 </head>
 <body>
@@ -259,6 +277,14 @@ h1{font-size:clamp(1.12rem,4.6vw,1.45rem)}
   <img class="title" src="../img/titulo.webp" alt="Show do Galardão" width="900" height="239">
   <div class="host" role="img" aria-label="Galardino, o apresentador"></div>
 
+  <div class="selo-free" role="note" aria-label="100% gratuito, livre de anúncios, sem compras no jogo e joga sem internet">
+    <div class="carimbo" aria-hidden="true"><b>100%</b><span>GRATUITO</span></div>
+    <ul>
+      <li><i aria-hidden="true">✓</i>Livre de anúncios</li>
+      <li><i aria-hidden="true">✓</i>Sem compras no jogo</li>
+      <li><i aria-hidden="true">✓</i>Joga sem internet</li>
+    </ul>
+  </div>
   <div class="cards">
   <!-- ===== Windows ===== -->
   <section class="panel hide" id="win" aria-live="polite">

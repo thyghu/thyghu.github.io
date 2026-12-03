@@ -176,11 +176,11 @@
   // Celular, telas baixas e quem reduz animações ficam com a rolagem normal.
   // [seletor, atraso (s), {dx, dy, ds}] — dx/dy/ds: de onde a peça vem (deslocamento e escala)
   var CENAS={
-    '.hero':[['.title',0,{dy:'-30px',ds:'-.08'}],['.host',.2,{dy:'20px',ds:'.2'}],['h1',.4],['h1 + p',.55],['.ctas',.7],['.chips',.85]],
+    '.hero':[['.title',0,{dy:'-30px',ds:'-.08'}],['.host',.2,{dy:'20px',ds:'.2'}],['h1',.4],['h1 + p',.55],['.ctas',.7],['.selo-free',.8,{ds:'.25'}],['.chips',.95]],
     '#jogo':[['.sec-title',0],['.sec-lead',.15]],
     '#video':[['.sec-title',0],['.sec-lead',.15],['.video',.3,{dy:'40px',ds:'.12'}],['.video-note',.8]],
-    '#versoes':[['.sec-title',0],['.sec-lead',.15],['.version.windows',.3,{dx:'-120px',dy:'0px'}],
-                ['.version.android',.45,{dx:'120px',dy:'0px'}],['.badge',1,{dy:'20px'}]]
+    '#versoes':[['.sec-title',0],['.sec-lead',.15],['.version.android',.3,{dx:'-120px',dy:'0px'}],
+                ['.version.windows',.45,{dx:'120px',dy:'0px'}],['.badge',1,{dy:'20px'}]]
   };
   var cenasOn=false, cenas=[], cab=64, temCenas=!!document.querySelector('main > section.hero');
   [].forEach.call(document.querySelectorAll('#jogo .feature'),function(el,i){ CENAS['#jogo'].push([el,.3+i*.12,{dy:'36px',ds:'.05'}]); });
