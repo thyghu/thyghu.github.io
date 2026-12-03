@@ -11,7 +11,6 @@ Site estático publicado pelo GitHub Pages direto da branch `main` (cada push va
 | `/android/` | Página de download do Android (abre o Google Play) + anúncio da versão Windows |
 | `/windows/` | Página de download do Windows (abre a Microsoft Store) + QR do Android |
 | `/android-windows/` | Redireciona para `/android/` ou `/windows/` conforme o aparelho (links de anúncio) |
-| `app-ads.txt` | ID público do AdMob (precisa ficar na raiz) |
 
 `css/site.css` e `js/site.js` servem a inicial e os termos. As páginas `/android/` e `/windows/` têm CSS e JS próprios embutidos.
 
