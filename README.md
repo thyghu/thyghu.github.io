@@ -14,6 +14,15 @@ Site estático publicado pelo GitHub Pages direto da branch `main` (cada push va
 
 `css/site.css` e `js/site.js` servem a inicial e os termos. As páginas `/android/` e `/windows/` têm CSS e JS próprios embutidos.
 
+## Selo "100% gratuito" (desde 03/12/2026)
+
+- **Inicial:** um selo só, para as duas versões, na abertura (`.selo-free`: carimbo "100% GRATUITO" + "Livre de anúncios",
+  "Sem compras no jogo", "Joga sem internet" + "No Android e no Windows"). Pílula a partir de 700 px, quadro entre
+  400 e 700 px, uma coluna abaixo de 400 px. Em "Escolha a sua versão", o Android vem primeiro e cada quadro tem o
+  carimbo "GRÁTIS / SEM ANÚNCIOS" no canto (`.carimbo-card`); as linhas dos quadros não repetem o que o selo já diz.
+- **`/android/` e `/windows/`:** versão compacta do mesmo selo entre o apresentador e os quadros (CSS embutido).
+- Textos seguem a regra do plano: "100% gratuito e sem anúncios"; nunca preço, "sem fins lucrativos" ou "grátis para sempre".
+
 ## Comportamentos da página inicial (js/site.js)
 
 - **Modo "cenas" (computador, tela a partir de 1000×560):** a rolagem encaixa uma seção por vez (cada volta da roda,
