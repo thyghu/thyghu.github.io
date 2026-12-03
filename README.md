@@ -29,6 +29,16 @@ Site estático publicado pelo GitHub Pages direto da branch `main` (cada push va
 - **Estrelas:** todas cintilam; estrela cadente de vez em quando, sempre da borda esquerda caindo para a direita.
 - **Modo leve** (aparelho com até 4 núcleos ou 4 GB): metade das estrelas, sem estrela cadente e sem a aurora do fundo.
 
+## Celular: fundo e desempenho
+
+- **Fundo parado** (céu, sol, grade, estrelas): `.sky` tem altura fixa `100lvh` e fica preso **embaixo** (navegadores
+  com a barra de endereço em cima: Chrome, Firefox, Brave). Para Samsung Internet e Safari do iPhone (barra embaixo),
+  o JS põe `.barra-embaixo` e ele fica preso no topo. Não prender nos dois lados: estica céu/sol quando a barra some.
+- **Sem efeito elástico** no começo/fim da página (`overscroll-behavior-y:none`): ele puxava o horizonte.
+  Efeito colateral: sem "puxar para recarregar" no Android.
+- **Desempenho:** animar só `opacity` e `transform`. Nada de animar sombras, filtros ou recortes grandes (travava o
+  celular no fim da página). No toque (`pointer:coarse`) a aurora do fundo fica parada e os aparelhos não inclinam em 3D.
+
 ## Prévias de link (WhatsApp etc.)
 
 Imagens 1200×630 em `img/`: `og.jpg` (inicial e termos), `og-android.jpg`, `og-windows.jpg`.
