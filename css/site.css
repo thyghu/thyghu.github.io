@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff; outline-offset:3px;
   background:rgba(7,13,51,.95); border-bottom:1px solid rgba(245,197,66,.25)}
 .top-in{max-width:var(--max); margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:14px}
 .brand{display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:900; letter-spacing:.3px; margin-right:auto}
-.brand img{width:40px; height:40px; border-radius:10px; border:2px solid var(--gold)}
+.brand img{width:44px; height:44px; border-radius:50%; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 .menu{display:flex; gap:4px; list-style:none; margin:0; padding:0}
 .menu a{display:block; padding:8px 12px; border-radius:999px; color:#e7e9ff; text-decoration:none; font-weight:700; font-size:.95rem}
 .menu a:hover{background:rgba(245,197,66,.12); color:var(--gold-soft)}
@@ -304,7 +304,7 @@ footer .legal{font-size:.78rem; color:rgba(255,255,255,.5); margin:8px auto 0; m
 .top-in{transition:padding .3s ease}
 .top.scrolled .top-in{padding-top:6px; padding-bottom:6px}
 .top .brand img{transition:width .3s ease, height .3s ease}
-.top.scrolled .brand img{width:32px; height:32px}
+.top.scrolled .brand img{width:36px; height:36px}
 
 /* elementos que aparecem ao entrar na tela (só com JS ligado) */
 .js .reveal{opacity:0; transform:translateY(40px) scale(.97);
